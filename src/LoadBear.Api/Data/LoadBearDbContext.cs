@@ -1,3 +1,4 @@
+using LoadBear.Api.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace LoadBear.Api.Data;
@@ -8,11 +9,16 @@ public class LoadBearDbContext : DbContext
     {
     }
 
-    // DbSet<TEntity> properties (Users, Teams, KnowledgeItems) are added once
-    // the corresponding entities are modeled — see Section 7 of the PRD.
+    public DbSet<User> Users => Set<User>();
+    public DbSet<Team> Teams => Set<Team>();
+    public DbSet<KnowledgeItem> KnowledgeItems => Set<KnowledgeItem>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(LoadBearDbContext).Assembly);
+
+        SeedData.Apply(modelBuilder);
     }
 }
